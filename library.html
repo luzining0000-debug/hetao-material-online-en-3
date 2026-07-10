@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>核桃编程内部素材库 - 动态背景</title>
+    <link rel="stylesheet" href="library.css?v=20260706-release-1" />
+    <script src="cloud-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+      window.__materialAuthSession = window.MaterialAuth.requireAuth("login.html");
+      if (!window.__materialAuthSession) document.documentElement.style.visibility = "hidden";
+    </script>
+  </head>
+  <body class="dark-mode premium-page">
+    <div id="sideRaysBg" class="side-rays-container" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/logo.png" alt="核桃编程" />
+        <div>
+          <h1>核桃编程内部素材库</h1>
+          <p>图片素材仅供内部传阅分享，禁止外传</p>
+        </div>
+      </div>
+
+      <nav class="product-switcher" aria-label="工作台切换">
+        <a class="product-switch active" href="library.html" aria-current="page">
+          <span class="switch-icon library-switch-icon" aria-hidden="true"></span>
+          素材库
+        </a>
+        <a class="product-switch" href="slicer.html">
+          <span class="switch-icon crop-switch-icon" aria-hidden="true"></span>
+          切图工具
+        </a>
+        <a class="product-switch" href="compressor.html">
+          <span class="switch-icon compress-switch-icon" aria-hidden="true"></span>
+          压缩工具
+        </a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="userProfile" class="user-profile" type="button" title="点击打开账号菜单" aria-haspopup="menu" aria-expanded="false">
+          <img id="userAvatar" src="assets/logo.png" alt="用户头像" />
+          <span id="userName">管理员</span>
+        </button>
+      </div>
+
+      <input id="avatarInput" type="file" accept="image/png,image/jpeg" />
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/jpg,image/gif,.png,.jpg,.jpeg,.gif" multiple />
+    </header>
+
+    <div class="app-shell">
+      <aside class="side-panel">
+        <section class="side-section">
+          <div class="side-title">
+            <span>素材分类</span>
+          </div>
+          <nav class="category-tabs" aria-label="素材分类">
+            <button class="tab active" data-category="老师照片"><img class="tab-icon" src="assets/icons/teacher.svg" alt="" />老师照片</button>
+            <button class="tab" data-category="IP形象"><img class="tab-icon" src="assets/icons/ip.svg" alt="" />IP形象</button>
+            <button class="tab" data-category="硬件物料"><img class="tab-icon" src="assets/icons/hardware.svg" alt="" />硬件物料</button>
+            <button class="tab" data-category="礼盒包装"><img class="tab-icon" src="assets/icons/gift.svg" alt="" />礼盒包装</button>
+            <button class="tab" data-category="编程元素"><img class="tab-icon" src="assets/icons/code.svg" alt="" />编程元素</button>
+            <button class="tab" data-category="荣誉物料"><img class="tab-icon" src="assets/icons/trophy.svg" alt="" />荣誉物料</button>
+          </nav>
+        </section>
+
+        <section class="storage-card">
+          <h2>存储空间</h2>
+          <p><strong>32.5 GB</strong> / 100 GB</p>
+          <div class="storage-track"><span></span></div>
+          <button type="button">空间管理</button>
+        </section>
+      </aside>
+
+      <main class="content-panel">
+        <section class="workspace-toolbar" aria-label="素材库工具栏">
+          <label class="search-box">
+            <input id="searchInput" type="search" placeholder="搜索素材名称、关键词、类型等" autocomplete="off" aria-label="搜索素材" />
+            <span class="shortcut">⌘K</span>
+            <span class="search-icon" aria-hidden="true"></span>
+          </label>
+          <button id="manageButton" class="manage-button" type="button">素材管理</button>
+        </section>
+
+        <section class="content-head">
+          <div>
+            <div class="title-row">
+              <h2 id="categoryTitle">老师照片</h2>
+              <span id="itemCount">0 个素材</span>
+            </div>
+            <p id="categoryHint">选择文件夹查看素材，或上传到当前分类。</p>
+          </div>
+          <span class="category-icon-wrap"><img id="categoryIcon" class="category-icon" src="assets/icons/teacher.svg" alt="" /></span>
+        </section>
+
+        <section class="asset-toolbar" aria-label="素材筛选">
+          <div id="folderToolbar" class="filter-group" aria-label="当前分类文件夹"></div>
+          <div class="sort-control">
+            <button id="sortButton" type="button" aria-haspopup="menu" aria-expanded="false">排序：上传时间最新</button>
+            <div id="sortMenu" class="sort-menu" role="menu" aria-label="素材排序方式">
+              <button type="button" role="menuitemradio" aria-checked="true" data-sort="time-desc">上传时间最新</button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-sort="time-asc">上传时间最早</button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-sort="name-asc">名称 A-Z / 拼音</button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-sort="name-desc">名称 Z-A / 拼音</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="bulkActions" class="bulk-actions" aria-live="polite">
+          <span id="selectedCount">已选择 0 个素材</span>
+          <select id="bulkMoveSelect" aria-label="移动到文件夹"></select>
+          <button id="bulkMoveButton" type="button">移动到文件夹</button>
+          <button id="bulkDeleteButton" class="danger" type="button">删除所选</button>
+          <button id="bulkCancelButton" type="button">退出管理</button>
+        </section>
+
+        <section class="gallery-board">
+          <section class="upload-zone" id="dropZone" role="button" tabindex="0" aria-label="点击或拖拽上传素材">
+            <div>
+              <span class="drag-icon" aria-hidden="true"></span>
+              <strong>拖拽文件到此处上传</strong>
+              <span>或点击上传</span>
+              <small>支持 PNG / JPG / GIF，单个文件不超过 100MB</small>
+            </div>
+          </section>
+
+          <section id="gallery" class="masonry" aria-live="polite"></section>
+        </section>
+
+        <section id="emptyState" class="empty-state">
+          <h3>当前文件夹还没有素材</h3>
+          <p>上传 png、jpg 或 gif 后，会自动以瀑布流形式展示，并可一键下载。</p>
+        </section>
+      </main>
+    </div>
+
+    <template id="assetCardTemplate">
+      <article class="asset-card">
+        <span class="edge-light" aria-hidden="true"></span>
+        <button class="asset-select-toggle" type="button" aria-label="选择素材"></button>
+        <span class="format-badge"></span>
+        <img alt="" />
+        <div class="asset-info">
+          <div>
+            <h3></h3>
+            <p></p>
+          </div>
+          <div class="asset-actions">
+            <a class="download-link" download aria-label="下载"></a>
+            <button class="settings-button" type="button" aria-label="更多操作">
+              <span class="dots-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" aria-hidden="true">
+      <div class="confirm-modal">
+        <h2 id="deleteTitle">是否删除？</h2>
+        <p>删除后该素材会从当前素材库移除。</p>
+        <div class="confirm-actions">
+          <button id="confirmDelete" type="button">确定</button>
+          <button id="cancelDelete" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="accountModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-hidden="true">
+      <div class="confirm-modal">
+        <h2 id="accountTitle">是否确认？</h2>
+        <p id="accountMessage"></p>
+        <div class="confirm-actions">
+          <button id="confirmAccount" type="button">确定</button>
+          <button id="cancelAccount" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const container = document.getElementById("sideRaysBg");
+        if (!container) return;
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const canvas = document.createElement("canvas");
+        container.append(canvas);
+
+        const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
+        if (!gl) return;
+
+        const vertexSource = `
+          attribute vec2 position;
+          void main() {
+            gl_Position = vec4(position, 0.0, 1.0);
+          }
+        `;
+
+        const fragmentSource = `
+          precision highp float;
+
+          uniform float iTime;
+          uniform vec2 iResolution;
+          uniform float iSpeed;
+          uniform vec3 iRayColor1;
+          uniform vec3 iRayColor2;
+          uniform float iIntensity;
+          uniform float iSpread;
+          uniform float iFlipX;
+          uniform float iFlipY;
+          uniform float iTilt;
+          uniform float iSaturation;
+          uniform float iBlend;
+          uniform float iFalloff;
+          uniform float iOpacity;
+
+          float rayStrength(vec2 raySource, vec2 rayRefDirection, vec2 coord, float seedA, float seedB, float speed) {
+            vec2 sourceToCoord = coord - raySource;
+            float cosAngle = dot(normalize(sourceToCoord), rayRefDirection);
+            return clamp(
+              (0.45 + 0.15 * sin(cosAngle * seedA + iTime * speed)) +
+              (0.3 + 0.2 * cos(-cosAngle * seedB + iTime * speed)),
+              0.0,
+              1.0
+            ) * clamp((iResolution.x - length(sourceToCoord)) / iResolution.x, 0.5, 1.0);
+          }
+
+          void main() {
+            vec2 fragCoord = gl_FragCoord.xy;
+            if (iFlipX > 0.5) fragCoord.x = iResolution.x - fragCoord.x;
+            if (iFlipY > 0.5) fragCoord.y = iResolution.y - fragCoord.y;
+
+            vec2 coord = vec2(fragCoord.x, iResolution.y - fragCoord.y);
+            vec2 rayPos = vec2(iResolution.x * 1.1, -0.5 * iResolution.y);
+
+            float tiltRad = iTilt * 3.14159265 / 180.0;
+            float cs = cos(tiltRad);
+            float sn = sin(tiltRad);
+            vec2 rel = coord - rayPos;
+            vec2 tiltedCoord = vec2(rel.x * cs - rel.y * sn, rel.x * sn + rel.y * cs) + rayPos;
+
+            float halfSpread = iSpread * 0.275;
+            vec2 rayRefDir1 = normalize(vec2(cos(0.785398 + halfSpread), sin(0.785398 + halfSpread)));
+            vec2 rayRefDir2 = normalize(vec2(cos(0.785398 - halfSpread), sin(0.785398 - halfSpread)));
+
+            vec4 rays1 = vec4(iRayColor1, 1.0) * rayStrength(
+              rayPos,
+              rayRefDir1,
+              tiltedCoord,
+              36.2214,
+              21.11349,
+              iSpeed
+            );
+            vec4 rays2 = vec4(iRayColor2, 1.0) * rayStrength(
+              rayPos,
+              rayRefDir2,
+              tiltedCoord,
+              22.3991,
+              18.0234,
+              iSpeed * 0.2
+            );
+
+            vec4 color = rays1 * (1.0 - iBlend) * 0.9 + rays2 * iBlend * 0.9;
+            float distanceToLight = length(
+              fragCoord.xy - vec2(rayPos.x, iResolution.y - rayPos.y)
+            ) / iResolution.y;
+            float brightness = iIntensity * 0.4 / pow(max(distanceToLight, 0.001), iFalloff);
+            color.rgb *= brightness;
+
+            float gray = dot(color.rgb, vec3(0.299, 0.587, 0.114));
+            color.rgb = mix(vec3(gray), color.rgb, iSaturation);
+            color.a = max(color.r, max(color.g, color.b)) * iOpacity;
+            gl_FragColor = color;
+          }
+        `;
+
+        const hexToRgb = (hex) => {
+          const value = hex.replace("#", "");
+          return [
+            parseInt(value.slice(0, 2), 16) / 255,
+            parseInt(value.slice(2, 4), 16) / 255,
+            parseInt(value.slice(4, 6), 16) / 255
+          ];
+        };
+
+        const createShader = (type, source) => {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            gl.deleteShader(shader);
+            return null;
+          }
+          return shader;
+        };
+
+        const vertexShader = createShader(gl.VERTEX_SHADER, vertexSource);
+        const fragmentShader = createShader(gl.FRAGMENT_SHADER, fragmentSource);
+        if (!vertexShader || !fragmentShader) return;
+
+        const program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+        gl.useProgram(program);
+
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+        const position = gl.getAttribLocation(program, "position");
+        gl.enableVertexAttribArray(position);
+        gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+        const uniforms = {
+          time: gl.getUniformLocation(program, "iTime"),
+          resolution: gl.getUniformLocation(program, "iResolution"),
+          speed: gl.getUniformLocation(program, "iSpeed"),
+          rayColor1: gl.getUniformLocation(program, "iRayColor1"),
+          rayColor2: gl.getUniformLocation(program, "iRayColor2"),
+          intensity: gl.getUniformLocation(program, "iIntensity"),
+          spread: gl.getUniformLocation(program, "iSpread"),
+          flipX: gl.getUniformLocation(program, "iFlipX"),
+          flipY: gl.getUniformLocation(program, "iFlipY"),
+          tilt: gl.getUniformLocation(program, "iTilt"),
+          saturation: gl.getUniformLocation(program, "iSaturation"),
+          blend: gl.getUniformLocation(program, "iBlend"),
+          falloff: gl.getUniformLocation(program, "iFalloff"),
+          opacity: gl.getUniformLocation(program, "iOpacity")
+        };
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.clearColor(0, 0, 0, 0);
+
+        gl.uniform1f(uniforms.speed, reduceMotion ? 0 : 2.5);
+        gl.uniform3fv(uniforms.rayColor1, hexToRgb("#ff5000"));
+        gl.uniform3fv(uniforms.rayColor2, hexToRgb("#f97316"));
+        gl.uniform1f(uniforms.intensity, 2.0);
+        gl.uniform1f(uniforms.spread, 2.0);
+        gl.uniform1f(uniforms.flipX, 0.0);
+        gl.uniform1f(uniforms.flipY, 0.0);
+        gl.uniform1f(uniforms.tilt, 0.0);
+        gl.uniform1f(uniforms.saturation, 1.5);
+        gl.uniform1f(uniforms.blend, 0.75);
+        gl.uniform1f(uniforms.falloff, 1.6);
+        gl.uniform1f(uniforms.opacity, 1.0);
+
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+          const width = Math.max(1, Math.floor(container.clientWidth * dpr));
+          const height = Math.max(1, Math.floor(container.clientHeight * dpr));
+          if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+            gl.viewport(0, 0, width, height);
+            gl.uniform2f(uniforms.resolution, width, height);
+          }
+        };
+
+        let animationFrame = null;
+
+        const render = (time) => {
+          resize();
+          gl.uniform1f(uniforms.time, time * 0.001);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          animationFrame = requestAnimationFrame(render);
+        };
+
+        const updateAnimationState = () => {
+          if (document.hidden) {
+            if (animationFrame) cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+            return;
+          }
+          if (!animationFrame) animationFrame = requestAnimationFrame(render);
+        };
+
+        window.addEventListener("resize", resize);
+        document.addEventListener("visibilitychange", updateAnimationState);
+        resize();
+        if (reduceMotion) {
+          render(0);
+          if (animationFrame) cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        } else {
+          animationFrame = requestAnimationFrame(render);
+        }
+      })();
+    </script>
+    <script src="cloud-api.js"></script>
+    <script src="library.js?v=20260707-cloud-1"></script>
+  </body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>切图工具 - 核桃编程内部素材库</title>
+    <link rel="stylesheet" href="library.css?v=20260706-release-1" />
+    <link rel="stylesheet" href="slicer.css?v=20260703-nav-1" />
+    <script src="auth.js"></script>
+    <script>
+      window.__materialAuthSession = window.MaterialAuth.requireAuth("login.html");
+      if (!window.__materialAuthSession) document.documentElement.style.visibility = "hidden";
+    </script>
+  </head>
+  <body class="dark-mode premium-page cutter-page">
+    <div id="sideRaysBg" class="side-rays-container" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/logo.png" alt="核桃编程" />
+        <div>
+          <h1>核桃编程内部素材库</h1>
+          <p>图片素材仅供内部传阅分享，禁止外传</p>
+        </div>
+      </div>
+
+      <nav class="product-switcher" aria-label="工作台切换">
+        <a class="product-switch" href="library.html">
+          <span class="switch-icon library-switch-icon" aria-hidden="true"></span>
+          素材库
+        </a>
+        <a class="product-switch active" href="slicer.html" aria-current="page">
+          <span class="switch-icon crop-switch-icon" aria-hidden="true"></span>
+          切图工具
+        </a>
+        <a class="product-switch" href="compressor.html">
+          <span class="switch-icon compress-switch-icon" aria-hidden="true"></span>
+          压缩工具
+        </a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="userProfile" class="user-profile" type="button" title="点击打开账号菜单" aria-haspopup="menu" aria-expanded="false">
+          <img id="userAvatar" src="assets/logo.png" alt="用户头像" />
+          <span id="cutterUserName" data-account-name>内部用户</span>
+        </button>
+        <input id="avatarInput" type="file" accept="image/png,image/jpeg" hidden />
+      </div>
+    </header>
+
+    <div class="slicer-shell">
+      <aside class="slicer-sidebar" aria-label="导入与处理流程">
+        <div class="slicer-intro">
+          <span class="slicer-kicker">SLICEFLOW</span>
+          <h2>长图切片工作台</h2>
+          <p>导入一张长图，精确切分并批量导出。</p>
+        </div>
+
+        <label class="upload-card" id="uploadCard" for="fileInput">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <span class="upload-icon" aria-hidden="true">
+            <img src="assets/icons/upload.svg" alt="" />
+          </span>
+          <strong>导入一张长图片</strong>
+          <small>点击选择、拖入或直接粘贴</small>
+          <em>PNG · JPG · WEBP · 不超过 100 MB</em>
+        </label>
+
+        <section class="source-card">
+          <div class="section-kicker">当前图片</div>
+          <div class="source-name-row">
+            <div class="file-badge" id="sourceBadge">PNG</div>
+            <div class="source-copy">
+              <strong id="sourceName">演示长图.png</strong>
+              <span id="sourceMeta">920 × 3600 px · 演示素材</span>
+            </div>
+          </div>
+        </section>
+
+        <nav class="steps" aria-label="工作步骤">
+          <div class="section-kicker">处理流程</div>
+          <button class="step active" type="button" data-scroll="editorSection">
+            <b>1</b><span>设置切割位置<small>自动生成或手动微调</small></span>
+          </button>
+          <button class="step" type="button" data-scroll="outputSection">
+            <b>2</b><span>设置尺寸与压缩<small>格式、宽度与画质</small></span>
+          </button>
+          <button class="step" type="button" data-scroll="namingSection">
+            <b>3</b><span>命名并导出<small>统一命名并打包下载</small></span>
+          </button>
+        </nav>
+
+        <p class="privacy-note">图片仅在本地处理，不会上传到任何服务器</p>
+      </aside>
+
+      <main class="slicer-main">
+        <div class="slicer-workspace">
+          <div class="workspace-main">
+            <section class="editor-card" id="editorSection">
+              <div class="card-head">
+                <div>
+                  <div class="section-kicker">切割画布</div>
+                  <h3>拖动切割线，决定每一张的边界</h3>
+                </div>
+                <div class="editor-header-actions">
+                  <div class="editor-tools">
+                    <button class="tool-button" id="addCutButton" type="button"><span>＋</span> 添加切割线</button>
+                    <button class="tool-button" id="clearCutsButton" type="button">清空切线</button>
+                  </div>
+                  <div class="slicer-actions">
+                    <div class="undo-group">
+                      <button class="icon-button" id="undoButton" type="button" title="撤销 (⌘Z)" aria-label="撤销">↶</button>
+                      <button class="icon-button" id="redoButton" type="button" title="重做 (⌘⇧Z)" aria-label="重做">↷</button>
+                    </div>
+                    <div class="zoom-control">
+                      <button id="zoomOut" type="button" aria-label="缩小">−</button>
+                      <span id="zoomText">适应</span>
+                      <button id="zoomIn" type="button" aria-label="放大">＋</button>
+                    </div>
+                    <button class="secondary-button" id="resetButton" type="button">重置</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-sync-layout">
+                <div class="image-viewport" id="imageViewport">
+                  <div class="image-board" id="imageBoard">
+                    <img id="sourceImage" alt="待切割的长图片" />
+                    <div class="slice-overlay" id="sliceOverlay"></div>
+                    <div class="cut-layer" id="cutLayer"></div>
+                    <div class="add-cut-cursor" id="addCutCursor">点击添加切割线</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="slicer-inspector" aria-label="切图参数">
+            <section class="panel" id="cutModeSection">
+              <div class="panel-title">
+                <div><div class="section-kicker">切图方式</div><h3>快速生成切割线</h3></div>
+              </div>
+
+              <div class="segmented" id="modeTabs">
+                <button class="active" type="button" data-mode="height">固定高度</button>
+                <button type="button" data-mode="count">平均数量</button>
+                <button type="button" data-mode="ratio">目标比例</button>
+              </div>
+
+              <div class="mode-panel active" data-panel="height">
+                <label class="field-label" for="fixedHeight">每张切片高度</label>
+                <div class="input-suffix"><input id="fixedHeight" type="number" min="100" step="50" value="600" /><span>px</span></div>
+                <div class="chip-row">
+                  <button type="button" data-height="400">400</button>
+                  <button class="active" type="button" data-height="600">600</button>
+                  <button type="button" data-height="900">900</button>
+                  <button type="button" data-height="1200">1200</button>
+                </div>
+              </div>
+
+              <div class="mode-panel" data-panel="count">
+                <label class="field-label" for="sliceCount">平均切成</label>
+                <div class="input-suffix"><input id="sliceCount" type="number" min="2" max="50" value="6" /><span>张</span></div>
+                <p class="field-help">系统会按原图高度平均分配。</p>
+              </div>
+
+              <div class="mode-panel" data-panel="ratio">
+                <label class="field-label">常用画幅</label>
+                <div class="ratio-grid">
+                  <button class="active" type="button" data-ratio="1:1"><i class="ratio-icon square"></i><span>1:1</span></button>
+                  <button type="button" data-ratio="3:4"><i class="ratio-icon portrait"></i><span>3:4</span></button>
+                  <button type="button" data-ratio="4:5"><i class="ratio-icon tall"></i><span>4:5</span></button>
+                  <button type="button" data-ratio="9:16"><i class="ratio-icon story"></i><span>9:16</span></button>
+                </div>
+              </div>
+              <button class="wide-button" id="generateCutsButton" type="button">重新生成切割线</button>
+            </section>
+
+            <section class="panel" id="outputSection">
+              <div class="panel-title">
+                <div><div class="section-kicker">输出设置</div><h3>尺寸与压缩</h3></div>
+              </div>
+
+              <label class="field-label" for="outputFormat">图片格式</label>
+              <div class="format-grid" id="formatGrid">
+                <button class="active" type="button" data-format="image/jpeg">JPG<small>体积更小</small></button>
+                <button type="button" data-format="image/png">PNG<small>文字清晰</small></button>
+                <button type="button" data-format="image/webp">WEBP<small>兼顾画质</small></button>
+              </div>
+
+              <div class="two-fields">
+                <div>
+                  <label class="field-label" for="outputWidth">输出宽度</label>
+                  <div class="input-suffix"><input id="outputWidth" type="number" min="100" value="920" /><span>px</span></div>
+                </div>
+                <div>
+                  <label class="field-label" for="targetSize">目标大小</label>
+                  <div class="input-suffix"><input id="targetSize" type="number" min="0" placeholder="不限" /><span>KB</span></div>
+                </div>
+              </div>
+              <label class="check-row"><input id="preventUpscale" type="checkbox" checked /><span>禁止放大原图</span></label>
+
+              <div class="quality-row">
+                <label class="field-label" for="qualityRange">画质</label>
+                <output id="qualityValue">82%</output>
+              </div>
+              <input class="range" id="qualityRange" type="range" min="20" max="100" value="82" />
+              <div class="range-labels"><span>更小体积</span><span>更清晰</span></div>
+
+              <div class="saving-card">
+                <div><span>预计导出体积</span><strong id="estimatedSize">1.4 MB</strong></div>
+                <div class="saving-bar"><i id="savingBar"></i></div>
+                <small id="savingText">预计导出 6 张图片</small>
+              </div>
+            </section>
+
+            <section class="panel" id="namingSection">
+              <div class="panel-title">
+                <div><div class="section-kicker">文件命名</div><h3>批量命名规则</h3></div>
+              </div>
+
+              <label class="field-label" for="namePrefix">文件名前缀</label>
+              <input class="plain-input" id="namePrefix" type="text" value="演示长图" maxlength="60" />
+              <div class="three-fields">
+                <div><label class="field-label" for="separator">分隔符</label><select id="separator"><option value="_">下划线 _</option><option value="-">短横线 -</option><option value="">无</option></select></div>
+                <div><label class="field-label" for="startNumber">起始</label><input id="startNumber" type="number" min="0" value="1" /></div>
+                <div><label class="field-label" for="digits">位数</label><select id="digits"><option value="2">01</option><option value="3">001</option><option value="1">1</option></select></div>
+              </div>
+              <div class="name-preview"><span>预览</span><code id="namePreview">演示长图_01.jpg</code></div>
+
+              <button class="export-button" id="exportButton" type="button">
+                <span><strong>导出全部切片</strong><small id="exportSubtext">6 张 · ZIP 压缩包</small></span>
+              </button>
+              <button class="manifest-row" id="manifestToggle" type="button">
+                <span><i id="manifestCheck">✓</i>附带切片信息文件</span><em>manifest.json</em>
+              </button>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+    <div class="export-overlay" id="exportOverlay" hidden>
+      <div class="export-modal">
+        <div class="progress-orbit"><span id="progressNumber">0%</span></div>
+        <h3 id="progressTitle">正在生成切片</h3>
+        <p id="progressDetail">准备处理图片…</p>
+        <div class="modal-progress"><i id="modalProgressBar"></i></div>
+        <button id="cancelExportButton" type="button">取消导出</button>
+      </div>
+    </div>
+
+    <script src="side-rays.js?v=20260630-1"></script>
+    <script src="long-image-slicer.js?v=20260701-4"></script>
+    <script src="account-menu.js"></script>
+  </body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b12" />
+    <title>压缩工具 - 核桃编程内部素材库</title>
+    <link rel="stylesheet" href="library.css?v=20260706-release-1" />
+    <link rel="stylesheet" href="file-compressor.css?v=20260703-nav-1" />
+    <script src="cloud-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+      window.__materialAuthSession = window.MaterialAuth.requireAuth("login.html");
+      if (!window.__materialAuthSession) document.documentElement.style.visibility = "hidden";
+    </script>
+  </head>
+  <body class="dark-mode premium-page compressor-page">
+    <div id="sideRaysBg" class="side-rays-container" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/logo.png" alt="核桃编程" />
+        <div>
+          <h1>核桃编程内部素材库</h1>
+          <p>图片素材仅供内部传阅分享，禁止外传</p>
+        </div>
+      </div>
+
+      <nav class="product-switcher" aria-label="工作台切换">
+        <a class="product-switch" href="library.html">
+          <span class="switch-icon library-switch-icon" aria-hidden="true"></span>
+          素材库
+        </a>
+        <a class="product-switch" href="slicer.html">
+          <span class="switch-icon crop-switch-icon" aria-hidden="true"></span>
+          切图工具
+        </a>
+        <a class="product-switch active" href="compressor.html" aria-current="page">
+          <span class="switch-icon compress-switch-icon" aria-hidden="true"></span>
+          压缩工具
+        </a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="userProfile" class="user-profile" type="button" title="点击打开账号菜单" aria-haspopup="menu" aria-expanded="false">
+          <img id="userAvatar" src="assets/logo.png" alt="用户头像" />
+          <span id="compressorUserName" data-account-name>内部用户</span>
+        </button>
+        <input id="avatarInput" type="file" accept="image/png,image/jpeg" hidden />
+      </div>
+    </header>
+
+    <main class="compressor-main-shell">
+      <div class="runtime-notice" id="runtimeNotice" hidden>
+        <span aria-hidden="true">!</span>
+        <p><strong>视频与 GIF 动画压缩需要通过本地服务打开</strong>图片、PDF 和 PPTX 可继续使用；视频与 GIF 需通过 localhost 或正式网站访问。</p>
+        <button id="copyLaunchCommand" type="button">复制启动命令</button>
+      </div>
+
+      <section class="compressor-hero glass-panel">
+        <div class="hero-copy">
+          <span class="hero-kicker">LOCAL COMPRESSOR · 轻压</span>
+          <h2>本地压缩文件，<em>不牺牲隐私。</em></h2>
+          <p>图片、视频、PDF 与演示文稿均在浏览器本地处理，不上传业务服务器。</p>
+        </div>
+        <div class="hero-side">
+          <div class="privacy-pill"><span aria-hidden="true"></span>文件仅在本机处理</div>
+          <div class="format-badges" aria-label="支持格式">
+            <span>JPG</span><span>PNG</span><span>GIF</span><span>WEBP</span><span>MP4</span><span>PDF</span><span>PPTX</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-shell" aria-label="文件压缩工作台">
+        <div class="workspace-main">
+          <label class="drop-zone glass-panel" id="dropZone" for="fileInput">
+            <input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/*,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,.ppt,.pptx" hidden />
+            <span class="upload-orbit" aria-hidden="true"><img src="assets/icons/upload.svg" alt="" /></span>
+            <strong>拖放文件到这里</strong>
+            <p>或点击选择本地文件，支持批量添加</p>
+            <small>图片 · GIF · 视频 · PDF · PPT / PPTX</small>
+          </label>
+
+          <section class="task-card glass-panel" id="taskCard" aria-live="polite">
+            <div class="task-head">
+              <div>
+                <span class="section-label">处理队列</span>
+                <h2>待压缩文件 <b id="taskCount">0</b></h2>
+              </div>
+              <button class="clear-button" id="clearButton" type="button">清空列表</button>
+            </div>
+            <div class="empty-list" id="emptyList">
+              <strong>当前还没有文件</strong>
+              <p>添加后会按顺序处理，并展示压缩前后体积。</p>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            <div class="summary-bar" id="summaryBar" hidden>
+              <div><span>文件总数</span><strong id="summaryCount">0 个</strong></div>
+              <div><span>原始大小</span><strong id="summaryOriginal">0 MB</strong></div>
+              <div><span>预计节省</span><strong class="green" id="summarySaving">—</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="settings-panel glass-panel">
+          <div class="settings-head">
+            <div>
+              <span class="section-label">压缩设置</span>
+              <h2>选择压缩强度</h2>
+            </div>
+            <span class="settings-state">本地模式</span>
+          </div>
+
+          <div class="preset-list" id="presetList">
+            <button type="button" data-preset="clear">
+              <span><strong>清晰优先</strong><small>保留更多细节与画质</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+            <button class="active" type="button" data-preset="balanced">
+              <span><strong>均衡压缩 <em>推荐</em></strong><small>画质与体积的理想平衡</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+            <button type="button" data-preset="small">
+              <span><strong>体积优先</strong><small>尽可能缩小文件体积</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button class="advanced-toggle" id="advancedToggle" type="button" aria-expanded="false">
+            <span>高级设置</span><i aria-hidden="true">⌄</i>
+          </button>
+          <div class="advanced-settings" id="advancedSettings" hidden>
+            <label>
+              <span>图片输出质量 <output id="qualityOutput">78%</output></span>
+              <input id="qualityRange" type="range" min="30" max="95" value="78" />
+            </label>
+            <div class="size-estimate"><span>预计压缩后大小</span><output id="estimatedSizeOutput">添加文件后显示</output></div>
+            <label class="check-label"><input id="removeMetadata" type="checkbox" checked /><span>移除可清理的元数据</span></label>
+          </div>
+
+          <div class="panel-actions">
+            <button class="one-click-button" id="oneClickButton" type="button"><span>一键压缩</span></button>
+            <button class="download-all-button" id="downloadAllButton" type="button" disabled><span>全部下载</span></button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="feature-strip" aria-label="产品特点">
+        <article><span>01</span><div><strong>文件不上云</strong><p>所有操作留在当前设备</p></div></article>
+        <article><span>02</span><div><strong>多格式统一处理</strong><p>一个队列完成全部任务</p></div></article>
+        <article><span>03</span><div><strong>效果清晰可见</strong><p>体积变化与状态实时反馈</p></div></article>
+      </section>
+    </main>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <template id="taskTemplate">
+      <article class="task-item">
+        <span class="file-icon"><b></b></span>
+        <div class="file-info"><strong></strong><span></span><div class="progress"><i></i></div></div>
+        <span class="status-chip"></span>
+        <div class="result-info"><strong></strong><span></span></div>
+        <a class="download-button" href="#" download aria-label="下载文件" hidden>下载</a>
+        <button class="remove-button" type="button" aria-label="移除文件">移除</button>
+      </article>
+    </template>
+
+    <script src="vendor/jszip.min.js"></script>
+    <script src="vendor/upng.min.js"></script>
+    <script src="vendor/pdf-lib.min.js"></script>
+    <script src="vendor/ffmpeg.js"></script>
+    <script src="file-compressor.js?v=20260703-gif-1"></script>
+    <script src="side-rays.js"></script>
+    <script src="account-menu.js"></script>
+  </body>
+</html>

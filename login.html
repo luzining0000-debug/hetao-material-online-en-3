@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - 核桃编程内部素材库</title>
+    <link rel="stylesheet" href="login.css?v=20260710-icons-1" />
+    <script src="cloud-config.js"></script>
+    <script src="auth.js"></script>
+  </head>
+  <body>
+    <div id="sideRaysBg" class="side-rays-container" aria-hidden="true"></div>
+    <div class="background-grid" aria-hidden="true"></div>
+
+    <header class="login-header">
+      <a class="brand" href="login.html" aria-label="核桃编程内部素材库登录页">
+        <img src="assets/logo.png" alt="核桃编程" />
+        <span>
+          <strong>核桃编程内部素材库</strong>
+          <small>图片素材仅供内部传阅分享，禁止外传</small>
+        </span>
+      </a>
+      <span class="security-label"><i aria-hidden="true"></i>内部安全访问</span>
+    </header>
+
+    <main class="login-stage">
+      <section class="credential-card" aria-labelledby="loginTitle">
+        <div class="card-heading">
+          <div class="identity-mark" aria-hidden="true">
+            <img src="assets/logo.png" alt="" />
+          </div>
+          <p>INTERNAL MATERIAL LIBRARY</p>
+          <h1 id="loginTitle">欢迎登录</h1>
+          <span>验证身份后进入内部素材库</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field" id="usernameField">
+            <label for="username">登录名</label>
+            <div class="input-shell">
+              <span class="field-icon user-icon" aria-hidden="true"></span>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="请输入邮箱或内部账号"
+                autocomplete="username"
+                aria-describedby="loginError"
+              />
+            </div>
+          </div>
+
+          <div class="field" id="passwordField">
+            <label for="password">密码</label>
+            <div class="input-shell">
+              <span class="field-icon lock-icon" aria-hidden="true"></span>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="请输入密码"
+                autocomplete="current-password"
+                aria-describedby="loginError"
+              />
+              <button id="passwordToggle" class="password-toggle" type="button" aria-label="显示密码" aria-pressed="false">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-option">
+              <input id="remember" type="checkbox" checked />
+              <span aria-hidden="true"></span>
+              保持登录状态
+            </label>
+            <span>仅限核桃内部成员</span>
+          </div>
+
+          <div id="captchaBlock" class="captcha-block" hidden>
+            <div class="captcha-heading">
+              <label for="captchaAnswer">真人验证</label>
+              <button id="captchaRefresh" class="captcha-refresh" type="button">换一题</button>
+            </div>
+            <div class="captcha-row">
+              <span id="captchaQuestion" class="captcha-question">0 + 0 = ?</span>
+              <input id="captchaAnswer" type="text" inputmode="numeric" placeholder="请输入答案" autocomplete="off" />
+            </div>
+            <p>注册账号必须包含 hetao101，注册成功后默认为内部用户权限。</p>
+          </div>
+
+          <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+
+          <div class="auth-actions">
+            <button id="loginButton" class="login-button" type="submit">
+              <span>登录素材库</span>
+              <i aria-hidden="true"></i>
+            </button>
+            <button id="modeToggle" class="register-button" type="button">注册账号</button>
+          </div>
+        </form>
+
+        <footer class="card-footer">
+          <span><i aria-hidden="true"></i>身份验证</span>
+          <span>HETAO · INTERNAL</span>
+        </footer>
+      </section>
+    </main>
+
+    <footer class="page-footer">未经授权请勿访问、复制或向外传播内部素材</footer>
+    <script src="side-rays.js?v=20260630-1"></script>
+    <script src="login.js?v=20260629-1"></script>
+  </body>
+</html>
